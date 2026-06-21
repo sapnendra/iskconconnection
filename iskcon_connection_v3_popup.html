@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap");
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body,
+    html {
+      font-family: "Figtree", sans-serif;
+    }
+    .v3 {
+      font-family: "Figtree", sans-serif;
+      background: #fff;
+      color: #1a1a2e;
+      max-width: 680px;
+      overflow: hidden;
+    }
+
+    .v3 .topbar {
+      background: #0d2169;
+      padding: 5px 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .v3 .topbar span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.07em;
+    }
+
+    .v3 .nav {
+      background: #1a3285;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .v3 .nav-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+    .v3 .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .v3 .nav-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .v3 .nav-cta {
+      background: #f0a500;
+      color: #fff;
+      border: 0;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Figtree", sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .v3 .hero {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .v3 .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .v3 .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(10, 20, 65, 0.88) 40%,
+        rgba(10, 20, 65, 0.45) 100%
+      );
+    }
+    .v3 .hero-body {
+      position: relative;
+      z-index: 2;
+      padding: 48px 36px;
+      max-width: 380px;
+    }
+    .v3 .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(240, 165, 0, 0.18);
+      border: 1px solid rgba(240, 165, 0, 0.4);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #f0c040;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .v3 .hero-h1 {
+      font-size: 40px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .v3 .hero-h1 span {
+      color: #f0a500;
+    }
+    .v3 .hero-p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 28px;
+    }
+    .v3 .hero-cta {
+      background: #f0a500;
+      color: #fff;
+      border: 0;
+      padding: 14px 34px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Figtree", sans-serif;
+      letter-spacing: 0.02em;
+    }
+    .v3 .hero-cta:hover {
+      background: #d4910a;
+    }
+
+    .v3 .stat-bar {
+      background: #f0a500;
+      display: flex;
+    }
+    .v3 .sbar-item {
+      flex: 1;
+      padding: 13px 0;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .v3 .sbar-item:last-child {
+      border-right: 0;
+    }
+    .v3 .sbar-n {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .v3 .sbar-l {
+      display: block;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 3px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .v3 .gold-bar {
+      height: 3px;
+      background: #f0a500;
+    }
+
+    .v3 .sprabhupada {
+      background: #f0f3fb;
+      padding: 30px 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      border-bottom: 3px solid #f0a500;
+    }
+    .v3 .sp-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1a3285;
+      flex-shrink: 0;
+      display: block;
+    }
+    .v3 .sp-hdg {
+      font-size: 11px;
+      color: #f0a500;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .v3 .sp-name {
+      font-size: 19px;
+      font-weight: 700;
+      color: #1a3285;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .v3 .sp-role {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .v3 .sp-quote {
+      font-size: 13px;
+      color: #333;
+      line-height: 1.6;
+      font-style: italic;
+      border-left: 3px solid #f0a500;
+      padding-left: 11px;
+      border-radius: 0;
+    }
+
+    .v3 .sec {
+      padding: 40px 28px;
+    }
+    .v3 .sec-alt {
+      background: #f5f7fc;
+    }
+    .v3 .sec-blue {
+      background: #1a3285;
+    }
+    .v3 .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #f0a500;
+      margin-bottom: 8px;
+    }
+    .v3 .eyebrow-lt {
+      color: rgba(240, 165, 0, 0.85);
+    }
+    .v3 .sec-h {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: #1a1a2e;
+    }
+    .v3 .sec-h-lt {
+      color: #fff;
+    }
+    .v3 .gold-rule {
+      height: 3px;
+      background: #f0a500;
+      width: 40px;
+      margin: 10px 0 20px;
+      border-radius: 2px;
+    }
+    .v3 .sec-sub {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.65;
+      max-width: 500px;
+    }
+    .v3 .sec-sub-lt {
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .v3 .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 20px;
+    }
+    .v3 .wcard {
+      background: #fff;
+      border: 1px solid #dde3f5;
+      border-radius: 10px;
+      padding: 18px;
+      border-top: 3px solid #1a3285;
+    }
+    .v3 .wcard-icon {
+      width: 36px;
+      height: 36px;
+      background: #eef1fb;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a3285;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .v3 .wcard h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 5px;
+    }
+    .v3 .wcard p {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.55;
+    }
+
+    .v3 .camp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin-top: 22px;
+    }
+    .v3 .camp-badge {
+      display: inline-block;
+      background: rgba(240, 165, 0, 0.15);
+      border: 1px solid rgba(240, 165, 0, 0.4);
+      color: #f0c040;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .v3 .camp-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .v3 .ctr-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(240, 165, 0, 0.22);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .v3 .c-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.38);
+      margin-bottom: 6px;
+    }
+    .v3 .c-num {
+      font-size: 38px;
+      font-weight: 700;
+      color: #f0a500;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .v3 .prog-bg {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .v3 .prog-fill {
+      height: 100%;
+      width: 28%;
+      background: #f0a500;
+      border-radius: 3px;
+    }
+    .v3 .c-goal {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+    .v3 .cd-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .v3 .cd-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .v3 .cdb {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(240, 165, 0, 0.18);
+      border-radius: 8px;
+      padding: 11px 5px;
+      text-align: center;
+    }
+    .v3 .cdb-n {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .v3 .cdb-u {
+      display: block;
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .v3 .btn-gold-full {
+      width: 100%;
+      background: #f0a500;
+      color: #fff;
+      border: 0;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Figtree", sans-serif;
+    }
+
+    .v3 .aff-box {
+      background: #fff;
+      border: 2px solid #f0a500;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    .v3 .aff-open {
+      font-size: 36px;
+      color: #f0a500;
+      line-height: 0.8;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .v3 .aff-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #444;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .v3 .btn-dark {
+      background: #1a3285;
+      color: #fff;
+      border: 0;
+      padding: 11px 24px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Figtree", sans-serif;
+    }
+
+    .v3 .leaders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .v3 .lcard {
+      background: #fff;
+      border: 1px solid #dde3f5;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .v3 .lcard-img {
+      width: 100%;
+      height: 138px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #dde3f5;
+    }
+    .v3 .lcard-body {
+      padding: 14px;
+    }
+    .v3 .lcard-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a3285;
+      margin-bottom: 2px;
+    }
+    .v3 .lcard-role {
+      font-size: 11px;
+      color: #f0a500;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .v3 .lcard-q {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.55;
+      font-style: italic;
+      border-left: 2px solid #f0a500;
+      padding-left: 10px;
+      border-radius: 0;
+    }
+
+    .v3 .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+      margin-top: 20px;
+    }
+    .v3 .icard {
+      background: #fff;
+      border: 1px solid #dde3f5;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border-top: 3px solid #1a3285;
+    }
+    .v3 .icard-n {
+      display: block;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a3285;
+    }
+    .v3 .icard-l {
+      display: block;
+      font-size: 11px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .v3 .nl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .v3 .nl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.45;
+    }
+    .v3 .nl-icon {
+      color: #f0a500;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .v3 .footer {
+      background: #1a3285;
+      padding: 28px 28px 18px;
+    }
+    .v3 .footer-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+    .v3 .f-logo {
+      height: 34px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.88;
+      margin-bottom: 8px;
+      border-radius: 6px;
+    }
+    .v3 .f-tagline {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      max-width: 150px;
+      line-height: 1.5;
+    }
+    .v3 .f-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f0a500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .v3 .f-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .v3 .f-links a {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.58);
+      text-decoration: none;
+    }
+    .v3 .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .v3 .f-copy {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+    .v3 .f-social {
+      display: flex;
+      gap: 14px;
+    }
+    .v3 .f-social a {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.42);
+      text-decoration: none;
+    }
+
+    .v3 .modal-wrap {
+      display: none;
+      position: relative;
+      z-index: 100;
+    }
+    .v3 .modal-wrap.open {
+      display: block;
+    }
+    .v3 .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 55, 0.62);
+      z-index: 100;
+    }
+    .v3 .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 101;
+      background: #fff;
+      border-radius: 14px;
+      width: 440px;
+      max-width: 92vw;
+      padding: 32px 28px;
+    }
+    .v3 .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .v3 .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3285;
+    }
+    .v3 .modal-sub {
+      font-size: 12px;
+      color: #888;
+      margin-top: 3px;
+    }
+    .v3 .modal-close {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      color: #aaa;
+      font-size: 20px;
+      line-height: 1;
+      padding: 0;
+      font-family: "Figtree", sans-serif;
+    }
+    .v3 .modal-close:hover {
+      color: #1a3285;
+    }
+    .v3 .mf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .v3 .mf-field {
+      margin-bottom: 13px;
+    }
+    .v3 .mf-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .v3 .mf-field input,
+    .v3 .mf-field select {
+      width: 100%;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #fff;
+      font-family: "Figtree", sans-serif;
+      outline: none;
+    }
+    .v3 .mf-field input:focus,
+    .v3 .mf-field select:focus {
+      border-color: #1a3285;
+    }
+    .v3 .mf-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: #555;
+      line-height: 1.5;
+      margin: 4px 0 16px;
+    }
+    .v3 .mf-check input {
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #1a3285;
+    }
+    .v3 .mf-divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 4px 0 16px;
+    }
+    .v3 .btn-submit {
+      width: 100%;
+      background: #1a3285;
+      color: #fff;
+      border: 0;
+      padding: 13px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Figtree", sans-serif;
+      letter-spacing: 0.02em;
+    }
+    .v3 .btn-submit:hover {
+      background: #0d2169;
+    }
+    .v3 .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f0f3fb;
+      border: 1px solid #dde3f5;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: #1a3285;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+  </style>
+  <body>
+    <h2
+      class="sr-only"
+      style="
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      "
+    >
+      ISKCONConnection.org redesign v3 mockup - full page with registration
+      popup
+    </h2>
+
+    <div class="v3" id="v3root">
+      <div class="topbar">
+        <span>The official ISKCON devotee registry</span>
+      </div>
+
+      <nav class="nav">
+        <img
+          class="nav-logo"
+          src="https://res.cloudinary.com/dhmqkdh7w/image/upload/v1782031877/iskcon_logo_gsluy0.jpg"
+          alt="ISKCON Connection"
+          onerror="this.style.display = 'none'"
+        />
+        <div class="nav-links">
+          <a href="#">About</a>
+          <a href="#">60-50 Campaign</a>
+          <a href="#">Leaders</a>
+          <a href="#">Contact</a>
+        </div>
+        <button class="nav-cta" onclick="openModal()">Register Now</button>
+      </nav>
+
+      <div class="hero">
+        <img
+          class="hero-bg"
+          src="https://res.cloudinary.com/dhmqkdh7w/image/upload/v1782025827/hdgbsp_m7fwel.jpg"
+          alt="Srila Prabhupada with devotees"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-body">
+          <div class="hero-pill">
+            <i
+              class="ti ti-globe"
+              aria-hidden="true"
+              style="font-size: 12px"
+            ></i>
+            Global ISKCON Community
+          </div>
+          <h1 class="hero-h1">
+            Join the Global<br /><span>ISKCON Family</span>
+          </h1>
+          <p class="hero-p">
+            Connect with devotees worldwide, receive inspiring updates, and be
+            counted as part of the spiritual movement founded by Srila
+            Prabhupada.
+          </p>
+          <button class="hero-cta" onclick="openModal()">
+            <i
+              class="ti ti-user-plus"
+              aria-hidden="true"
+              style="font-size: 15px; vertical-align: -2px; margin-right: 7px"
+            ></i
+            >Register Now - It's Free
+          </button>
+        </div>
+      </div>
+
+      <div class="stat-bar">
+        <div class="sbar-item">
+          <span class="sbar-n">1,40,000+</span
+          ><span class="sbar-l">Members registered</span>
+        </div>
+        <div class="sbar-item">
+          <span class="sbar-n">120+</span><span class="sbar-l">Countries</span>
+        </div>
+        <div class="sbar-item">
+          <span class="sbar-n">850+</span
+          ><span class="sbar-l">Centers worldwide</span>
+        </div>
+        <div class="sbar-item">
+          <span class="sbar-n">40+</span><span class="sbar-l">Languages</span>
+        </div>
+      </div>
+
+      <div class="gold-bar"></div>
+
+      <div class="sprabhupada">
+        <img
+          class="sp-img"
+          src="https://res.cloudinary.com/dhmqkdh7w/image/upload/v1782026728/WhatsApp_Image_2026-06-21_at_02.47.58_br2r4p.jpg"
+          alt="His Divine Grace A.C. Bhaktivedanta Swami Prabhupada"
+          onerror="this.style.background = '#c8d3f0'"
+        />
+        <div>
+          <div class="sp-hdg">His Divine Grace</div>
+          <div class="sp-name">A.C. Bhaktivedanta<br />Swami Prabhupada</div>
+          <div class="sp-role">
+            Founder-Acharya of the International Society for Krishna
+            Consciousness (ISKCON)
+          </div>
+          <p class="sp-quote">
+            "My dear boys and girls, please try to understand this Krishna
+            Consciousness movement. It is very important." - Srila Prabhupada
+          </p>
+        </div>
+      </div>
+
+      <div class="sec sec-alt">
+        <div class="eyebrow">About the initiative</div>
+        <h2 class="sec-h">What is ISKCON Connection?</h2>
+        <div class="gold-rule"></div>
+        <p class="sec-sub">
+          A global initiative to help devotees and well-wishers stay connected
+          with the International Society for Krishna Consciousness.
+        </p>
+        <div class="what-grid">
+          <div class="wcard">
+            <div class="wcard-icon">
+              <i class="ti ti-world" aria-hidden="true"></i>
+            </div>
+            <h4>Stay connected</h4>
+            <p>
+              Receive updates, inspiration, and news from ISKCON communities
+              across the globe.
+            </p>
+          </div>
+          <div class="wcard">
+            <div class="wcard-icon">
+              <i class="ti ti-users" aria-hidden="true"></i>
+            </div>
+            <h4>Be counted</h4>
+            <p>
+              Your registration demonstrates the real size and unity of ISKCON's
+              worldwide family.
+            </p>
+          </div>
+          <div class="wcard">
+            <div class="wcard-icon">
+              <i class="ti ti-heart" aria-hidden="true"></i>
+            </div>
+            <h4>Participate</h4>
+            <p>
+              Access service opportunities, festival announcements, and campaign
+              milestones.
+            </p>
+          </div>
+          <div class="wcard">
+            <div class="wcard-icon">
+              <i class="ti ti-shield-check" aria-hidden="true"></i>
+            </div>
+            <h4>Strengthen ISKCON</h4>
+            <p>
+              Help Srila Prabhupada's mission grow stronger with every
+              registration worldwide.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-blue">
+        <div class="eyebrow eyebrow-lt">Historic milestone</div>
+        <h2 class="sec-h sec-h-lt">The 60-50 Campaign</h2>
+        <div class="gold-rule"></div>
+        <div class="camp-grid">
+          <div>
+            <div class="camp-badge">Active campaign</div>
+            <p class="camp-desc">
+              Celebrating 60 years of ISKCON's founding and the 50th anniversary
+              of Srila Prabhupada's Tirobhava - a goal of 500,000 registered
+              members as one heartfelt offering.
+            </p>
+            <div class="ctr-box">
+              <div class="c-lbl">Members registered worldwide</div>
+              <div class="c-num">1,40,329</div>
+              <div class="prog-bg"><div class="prog-fill"></div></div>
+              <div class="c-goal">28% of 500,000 goal · Updated live</div>
+            </div>
+          </div>
+          <div>
+            <div class="cd-lbl">Countdown to November 3, 2027</div>
+            <div class="cd-boxes">
+              <div class="cdb">
+                <span class="cdb-n" id="cd-d">496</span
+                ><span class="cdb-u">Days</span>
+              </div>
+              <div class="cdb">
+                <span class="cdb-n" id="cd-h">14</span
+                ><span class="cdb-u">Hrs</span>
+              </div>
+              <div class="cdb">
+                <span class="cdb-n" id="cd-m">32</span
+                ><span class="cdb-u">Min</span>
+              </div>
+              <div class="cdb">
+                <span class="cdb-n" id="cd-s">09</span
+                ><span class="cdb-u">Sec</span>
+              </div>
+            </div>
+            <button class="btn-gold-full" onclick="openModal()">
+              <i
+                class="ti ti-user-plus"
+                aria-hidden="true"
+                style="font-size: 13px; vertical-align: -2px; margin-right: 6px"
+              ></i
+              >Register for the campaign
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-bar"></div>
+
+      <div class="sec">
+        <div class="eyebrow">Open to everyone</div>
+        <h2 class="sec-h">Who can be a member?</h2>
+        <div class="gold-rule"></div>
+        <p class="sec-sub">
+          As given in ISKCON's Constitution, membership is open to all - without
+          discrimination of race, gender, nationality, or religion.
+        </p>
+        <div class="aff-box">
+          <div class="aff-open">"</div>
+          <p class="aff-text">
+            I wish to be counted as part of the spiritual family of the
+            International Society for Krishna Consciousness (ISKCON), and I will
+            practically support its mission. I accept the teachings of Lord
+            Krishna as presented by His Divine Grace A.C. Bhaktivedanta Swami
+            Prabhupada, Founder-Acarya of ISKCON. I am grateful to participate
+            in this spiritual movement intended for the upliftment of the entire
+            human society.
+          </p>
+          <button class="btn-dark" onclick="openModal()">
+            <i
+              class="ti ti-check"
+              aria-hidden="true"
+              style="font-size: 13px; vertical-align: -2px; margin-right: 6px"
+            ></i
+            >I affirm - register me now
+          </button>
+        </div>
+      </div>
+
+      <div class="sec sec-alt">
+        <div class="eyebrow">Words of inspiration</div>
+        <h2 class="sec-h">Messages from ISKCON leaders</h2>
+        <div class="gold-rule"></div>
+        <div class="leaders-grid">
+          <div class="lcard">
+            <img
+              class="lcard-img"
+              src="https://res.cloudinary.com/dhmqkdh7w/image/upload/v1781921846/radhanathswami_hrrwje.jpg"
+              alt="H.H. Radhanath Swami"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="lcard-body">
+              <div class="lcard-name">H.H. Radhanath Swami</div>
+              <div class="lcard-role">GBC Member · Global</div>
+              <p class="lcard-q">
+                This is a moment for all of us to stand together as one family
+                in the service of Srila Prabhupada's eternal legacy.
+              </p>
+            </div>
+          </div>
+          <div class="lcard">
+            <img
+              class="lcard-img"
+              src="https://res.cloudinary.com/dhmqkdh7w/image/upload/v1781921845/jaypatakaswami_lrhly2.jpg"
+              alt="H.H. Jayapataka Swami"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="lcard-body">
+              <div class="lcard-name">H.H. Jayapataka Swami</div>
+              <div class="lcard-role">GBC Chairman</div>
+              <p class="lcard-q">
+                Every registration is an act of devotion - a step toward
+                fulfilling our Founder-Acarya's grand vision for the world.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="eyebrow">Our global reach</div>
+        <h2 class="sec-h">Global impact</h2>
+        <div class="gold-rule"></div>
+        <p class="sec-sub">
+          Every registration helps demonstrate the real scale and unity of
+          ISKCON's presence around the world.
+        </p>
+        <div class="impact-grid">
+          <div class="icard">
+            <span class="icard-n">120+</span
+            ><span class="icard-l">Countries</span>
+          </div>
+          <div class="icard">
+            <span class="icard-n">1.4L</span
+            ><span class="icard-l">Members</span>
+          </div>
+          <div class="icard">
+            <span class="icard-n">850+</span
+            ><span class="icard-l">Centers</span>
+          </div>
+          <div class="icard">
+            <span class="icard-n">40+</span
+            ><span class="icard-l">Languages</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-alt">
+        <div class="eyebrow">Stay informed</div>
+        <h2 class="sec-h">Newsletter benefits</h2>
+        <div class="gold-rule"></div>
+        <p class="sec-sub">
+          Registered members receive periodic communications with the latest
+          from ISKCON worldwide.
+        </p>
+        <div class="nl-grid">
+          <div class="nl-item">
+            <span class="nl-icon"
+              ><i class="ti ti-circle-check" aria-hidden="true"></i></span
+            >ISKCON news &amp; updates
+          </div>
+          <div class="nl-item">
+            <span class="nl-icon"
+              ><i class="ti ti-circle-check" aria-hidden="true"></i></span
+            >Inspirational articles
+          </div>
+          <div class="nl-item">
+            <span class="nl-icon"
+              ><i class="ti ti-circle-check" aria-hidden="true"></i></span
+            >Festival announcements
+          </div>
+          <div class="nl-item">
+            <span class="nl-icon"
+              ><i class="ti ti-circle-check" aria-hidden="true"></i></span
+            >Service opportunities
+          </div>
+          <div class="nl-item">
+            <span class="nl-icon"
+              ><i class="ti ti-circle-check" aria-hidden="true"></i></span
+            >Global community updates
+          </div>
+          <div class="nl-item">
+            <span class="nl-icon"
+              ><i class="ti ti-circle-check" aria-hidden="true"></i></span
+            >60-50 campaign progress
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-bar"></div>
+
+      <footer class="footer">
+        <div class="footer-top">
+          <div>
+            <img
+              class="f-logo"
+              src="https://res.cloudinary.com/dhmqkdh7w/image/upload/v1782031877/iskcon_logo_gsluy0.jpg"
+              alt="ISKCON Connection"
+            />
+            <div class="f-tagline">
+              Global devotee registry of the International Society for Krishna
+              Consciousness.
+            </div>
+          </div>
+          <div>
+            <div class="f-col-title">Navigation</div>
+            <div class="f-links">
+              <a href="#">Home</a>
+              <a href="#">About ISKCON Connection</a>
+              <a href="#">60-50 Campaign</a>
+              <a href="#">Leader messages</a>
+              <a
+                href="#"
+                onclick="
+                  openModal();
+                  return false;
+                "
+                >Register now</a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="f-col-title">Resources</div>
+            <div class="f-links">
+              <a href="#">ISKCON.org</a>
+              <a href="#">ISKCONnews.org</a>
+              <a href="#">Privacy policy</a>
+              <a href="#">Contact us</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="f-copy">
+            © 2026 ISKCON Connection · All rights reserved
+          </div>
+          <div class="f-social">
+            <a href="#" aria-label="Facebook"
+              ><i class="ti ti-brand-facebook" aria-hidden="true"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="ti ti-brand-instagram" aria-hidden="true"></i
+            ></a>
+            <a href="#" aria-label="YouTube"
+              ><i class="ti ti-brand-youtube" aria-hidden="true"></i
+            ></a>
+            <a href="#" aria-label="X / Twitter"
+              ><i class="ti ti-brand-x" aria-hidden="true"></i
+            ></a>
+          </div>
+        </div>
+      </footer>
+
+      <div
+        class="modal-wrap"
+        id="regModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-heading"
+      >
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-box">
+          <div class="modal-badge">
+            <i
+              class="ti ti-lotus"
+              aria-hidden="true"
+              style="font-size: 12px"
+            ></i>
+            Join the ISKCON family
+          </div>
+          <div class="modal-header">
+            <div>
+              <div class="modal-title" id="modal-heading">
+                Register as a member
+              </div>
+              <div class="modal-sub">
+                Free · Takes less than 2 minutes · Open to all worldwide
+              </div>
+            </div>
+            <button
+              class="modal-close"
+              onclick="closeModal()"
+              aria-label="Close registration form"
+            >
+              <i class="ti ti-x" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="mf-row">
+            <div class="mf-field">
+              <label>First name</label
+              ><input type="text" placeholder="Your first name" />
+            </div>
+            <div class="mf-field">
+              <label>Last name</label
+              ><input type="text" placeholder="Your last name" />
+            </div>
+          </div>
+          <div class="mf-field">
+            <label
+              >Spiritual name
+              <span
+                style="
+                  font-weight: 400;
+                  text-transform: none;
+                  letter-spacing: 0;
+                  color: #bbb;
+                "
+                >(optional)</span
+              ></label
+            ><input type="text" placeholder="e.g. Pancharatna Das" />
+          </div>
+          <div class="mf-field">
+            <label>Email address</label
+            ><input type="email" placeholder="your@email.com" />
+          </div>
+          <div class="mf-row">
+            <div class="mf-field">
+              <label>Country</label>
+              <select>
+                <option value="">Select country</option>
+                <option>India</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Russia</option>
+                <option>Brazil</option>
+                <option>Australia</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="mf-field">
+              <label
+                >Temple / center
+                <span
+                  style="
+                    font-weight: 400;
+                    text-transform: none;
+                    letter-spacing: 0;
+                    color: #bbb;
+                  "
+                  >(optional)</span
+                ></label
+              ><input type="text" placeholder="Nearest ISKCON center" />
+            </div>
+          </div>
+          <div class="mf-divider"></div>
+          <div class="mf-check">
+            <input type="checkbox" id="affirmCheck" />
+            <label for="affirmCheck"
+              >I affirm the ISKCON membership statement and agree to receive
+              updates from ISKCON Connection.</label
+            >
+          </div>
+          <button class="btn-submit">
+            <i
+              class="ti ti-check"
+              aria-hidden="true"
+              style="font-size: 14px; vertical-align: -2px; margin-right: 7px"
+            ></i
+            >Complete registration
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+  function openModal() {
+    document.getElementById("regModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
+    document.getElementById("regModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+  });
+
+  var target = new Date("2027-11-03T00:00:00");
+  function tick() {
+    var now = new Date();
+    var diff = target - now;
+    if (diff <= 0) return;
+    var d = Math.floor(diff / 864e5);
+    var h = Math.floor((diff % 864e5) / 36e5);
+    var m = Math.floor((diff % 36e5) / 6e4);
+    var s = Math.floor((diff % 6e4) / 1e3);
+    document.getElementById("cd-d").textContent = d;
+    document.getElementById("cd-h").textContent = String(h).padStart(2, "0");
+    document.getElementById("cd-m").textContent = String(m).padStart(2, "0");
+    document.getElementById("cd-s").textContent = String(s).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
